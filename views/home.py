@@ -197,9 +197,7 @@ components.html(
     "<script>(function(){var w=window.parent;if(w.__prismSlab){return;}w.__prismSlab=true;"
     "w.document.addEventListener('click',function(e){"
     "var s=e.target.closest&&e.target.closest('.slab');if(!s){return;}"
-    "var wrap=s.closest('.prism-wrap');if(!wrap){return;}"
-    "var i=s.getAttribute('data-i');"
-    "wrap.setAttribute('data-open',wrap.getAttribute('data-open')===i?'':i);});})();</script>",
+    "s.classList.toggle('flip');});})();</script>",
     height=0,
 )
 
