@@ -72,8 +72,6 @@ assets/                 style.css, 배경 영상
 
 ## 5. 실행 방법
 
-## 5. 실행 방법
-
 ```bash
 pip install -r requirements.txt
 streamlit run main.py
