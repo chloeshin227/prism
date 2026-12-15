@@ -586,8 +586,7 @@ html, body, .stApp { background: var(--bg) !important; }
 .face.front { justify-content: flex-end; }
 .prism-row .slab:hover .face.front { border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight); }
 .face.back {
-  transform: rotateY(180deg); justify-content: center; text-align: center; gap: 4px; padding: 14px;
-  border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
+  transform: rotateY(180deg); justify-content: flex-start; text-align: center; gap: 4px; padding: 14px;  border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
 }
 .face.back .kicker { font-size: .62rem; margin: 0; }
 .face.back .si-name { font-size: 1.1rem; margin: 2px 0 6px; }
@@ -595,6 +594,10 @@ html, body, .stApp { background: var(--bg) !important; }
 /* 뒷면 설명은 글자 단위가 아니라 어절(띄어쓰기) 단위로 줄바꿈 */
 .face.back p, .face.back .si-game, .face.back .si-name { word-break: keep-all !important; overflow-wrap: normal !important; } 
 .face.back .si-game { font-size: .7rem; line-height: 1.5; padding: 8px 10px; margin-top: 8px; border-radius: 12px; }
+/* 네 카드의 제목·설명·하단 박스 위치와 크기를 똑같이 맞춤 (박스는 항상 맨 아래, 높이 고정) */
+.face.back { padding-top: 22px; }
+.face.back p { flex: 1; }
+.face.back .si-game { flex: none; height: 5.2rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: 10px; }
 @media (max-width: 720px) {
   .prism-row { flex-wrap: wrap; gap: 14px; perspective: 900px; }
   .prism-row .slab { width: calc(50% - 8px); aspect-ratio: 3 / 4.9; transform: none; }
@@ -604,7 +607,8 @@ html, body, .stApp { background: var(--bg) !important; }
   .face.front i { font-size: .62rem; }
   .face.back { padding: 10px; }
   .face.back p { font-size: .68rem; }
-  .face.back .si-game { font-size: .64rem; padding: 6px 8px; }
+  .face.back { padding-top: 14px; }
+  .face.back .si-game { font-size: .64rem; padding: 6px 8px; height: 6.4rem; }
 }
 
 
