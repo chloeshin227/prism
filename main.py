@@ -15,7 +15,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# 2) monochrome(다크) 모드 상태 — 처음엔 OFF(라이트)
+# 2) dark mode 상태 — 처음엔 OFF(라이트)
 if "mono" not in st.session_state:
     st.session_state.mono = False
 
