@@ -122,7 +122,7 @@ SCENARIO_META = [
      "months": CLASSIC_MONTHS, "tags": {3: {"rumor": "halo"}, 5: {"panic": True}, 10: {"warning": "nova"}}},
     {"id": "bull", "name": "불장의 유혹", "en": "Bull Run", "level": 1, "seed": 4101,
      "tagline": "모두가 돈을 버는 듯한 1년. 끝까지 욕심을 다스릴 수 있을까요?",
-     "learn": ["FOMO", "과열 신호", "리스크 관리"],
+     "learn": ["군중 심리", "과열 신호", "리스크 관리"],
      "months": BULL_MONTHS, "tags": {3: {"rumor": "halo"}, 6: {"warning": "nova"}, 8: {"panic": True}}},
     {"id": "crash", "name": "대폭락과 회복", "en": "The Crash", "level": 3, "seed": 9090,
      "tagline": "금융 위기의 한복판. 공포 속에서도 원칙을 지킬 수 있을까요?",
