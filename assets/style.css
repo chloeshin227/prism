@@ -606,3 +606,27 @@ html, body, .stApp { background: var(--bg) !important; }
   .face.back p { font-size: .68rem; }
   .face.back .si-game { font-size: .64rem; padding: 6px 8px; }
 }
+
+
+/* ---------- 20. 비중 현황판(슬라이더 위, 스크롤해도 따라옴) ---------- */
+.st-key-allocpanel { position: sticky; top: 96px; z-index: 20; margin-bottom: 14px; }
+.alloc-panel { padding: 12px 14px 14px; border-radius: 26px; background: var(--glass-strong); border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.alloc-panel.over { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 2px var(--accent); }
+.alloc-panel .alloc-total { padding: 6px 8px; background: none; border: 0; box-shadow: none; }
+.alloc-panel .alloc-bar { height: 28px; margin-top: 6px; }
+.alloc-bar i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .68rem; font-weight: 800;
+  letter-spacing: .04em; color: #1c1c1c; white-space: nowrap; overflow: hidden; transition: width .45s var(--ease); }
+.alloc-bar i.cash { background: repeating-linear-gradient(135deg, transparent 0 6px, var(--glass-border) 6px 8px); color: var(--muted); }
+.alloc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; padding: 0 6px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.alloc-legend s { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; text-decoration: none; }
+.alloc-legend s.cash { background: var(--glass-border); }
+.alloc-legend b { color: var(--text); }
+@media (max-width: 720px) { .st-key-allocpanel { top: 72px; } .alloc-legend { font-size: .7rem; } }
+
+/* ---------- 21. 모션: 차트 그리기 · 등급 등장 · 숫자 (동작 줄이기 설정을 존중) ---------- */
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.chart.wipe { animation: wipe 1.4s var(--ease) .2s both; }
+@keyframes gradePop { 0% { transform: scale(.35) rotate(-10deg); opacity: 0; } 60% { transform: scale(1.18) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+.score-box b { display: inline-block; animation: gradePop .85s var(--ease) .1s both; }
+@media (prefers-reduced-motion: reduce) { .chart.wipe, .score-box b { animation: none !important; } }
