@@ -3,9 +3,9 @@
 색을 CSS 변수(var(--accent) 등)로 칠하기 때문에 monochrome 모드에 맞춰 자동으로 바뀝니다.
 """
 
-
-def line_chart(series, height=200, uid="c", grid=True):
-    """series: [(값 리스트, 'var(--accent)' 같은 색, 면 채우기 여부), ...]"""
+def line_chart(series, height=200, uid="c", grid=True, animate=False):
+    """series: [(값 리스트, 'var(--accent)' 같은 색, 면 채우기 여부), ...]
+    animate=True면 차트가 왼쪽에서 오른쪽으로 그려지는 효과(.wipe)를 줍니다."""
     W, H = 600, height
     values = [v for vals, _, _ in series for v in vals]
     lo, hi = min(values), max(values)
@@ -45,8 +45,9 @@ def line_chart(series, height=200, uid="c", grid=True):
             f'<polyline points="{line}" fill="none" style="stroke:{color};stroke-width:2.6;'
             f'stroke-linejoin:round;stroke-linecap:round" vector-effect="non-scaling-stroke"/>'
         )
+    wipe = " wipe" if animate else ""
     return (
-        f'<svg class="chart" viewBox="0 0 {W} {H}" preserveAspectRatio="none" style="height:{H}px">'
+        f'<svg class="chart{wipe}" viewBox="0 0 {W} {H}" preserveAspectRatio="none" style="height:{H}px">'
         f'<defs>{"".join(defs)}</defs>{"".join(parts)}</svg>'
     )
 
