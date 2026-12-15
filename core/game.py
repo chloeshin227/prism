@@ -220,7 +220,8 @@ def detect_biases(g):
     def flagged(f):
         return [m for m, x in flags if x == f and m < len(H)]
 
-    # 1) 군중 심리 (Herd Behavior): 크게 오른 종목을 뒤늦게 늘림 / 루머 종목 추격 / 이벤트에서 따라 삼    fomo = []
+    # 1) 군중 심리 (Herd Behavior): 크게 오른 종목을 뒤늦게 늘림 / 루머 종목 추격 / 이벤트에서 따라 삼
+    fomo = []
     for t in range(1, len(H)):
         for a in STOCKS:
             if H[t]["targets"][a] - H[t - 1]["targets"][a] >= 15 and R[t - 1][a] >= 0.15:
