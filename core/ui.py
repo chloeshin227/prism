@@ -21,7 +21,7 @@ def toggle_mono() -> None:
 
 
 def navbar(pages, current) -> None:
-    """상단 고정 유리 내비게이션 바 + 우측 monochrome 버튼"""
+    """상단 고정 유리 내비게이션 바 + 우측 dark mode 버튼"""
     # 현재 페이지 강조 스타일은 바 '밖'에서 한 번만 넣어요. (바 안에 넣으면 그 칸만 위로 밀려 올라감)
     active = next((i for i, p in enumerate(pages) if p.title == current.title), 0)
     render(
@@ -41,8 +41,7 @@ def navbar(pages, current) -> None:
                 with st.container(key=f"nav_{i}"):
                     st.page_link(page, label=page.title)
         with cols[6]:
-            st.button("monochrome", key="mono_btn", on_click=toggle_mono)
-
+            st.button("dark mode", key="mono_btn", on_click=toggle_mono)
 
 def section_head(kicker: str, title: str, sub: str = "", center: bool = False) -> None:
     c = " center" if center else ""
