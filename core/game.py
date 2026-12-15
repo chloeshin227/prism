@@ -220,8 +220,7 @@ def detect_biases(g):
     def flagged(f):
         return [m for m, x in flags if x == f and m < len(H)]
 
-    # 1) 군중 심리 (FOMO): 크게 오른 종목을 뒤늦게 늘림 / 루머 종목 추격 / 이벤트에서 따라 삼
-    fomo = []
+    # 1) 군중 심리 (Herd Behavior): 크게 오른 종목을 뒤늦게 늘림 / 루머 종목 추격 / 이벤트에서 따라 삼    fomo = []
     for t in range(1, len(H)):
         for a in STOCKS:
             if H[t]["targets"][a] - H[t - 1]["targets"][a] >= 15 and R[t - 1][a] >= 0.15:
@@ -233,7 +232,7 @@ def detect_biases(g):
     fomo += flagged("herd")
     if fomo:
         found.append({
-            "kind": "warn", "name": "군중 심리", "en": "Herd Behavior · FOMO",
+            "kind": "warn", "name": "군중 심리", "en": "Herd Behavior",
             "months": sorted(set(fomo)),
             "text": "이미 크게 오른 종목이나 루머가 도는 종목을 뒤늦게 많이 샀어요. '나만 뒤처질까' 하는 불안이 판단을 앞질렀어요.",
             "tip": "사기 전에 '이 가격이 오른 근거가 무엇인가?'를 한 문장으로 적어 보세요. 근거가 '다들 사니까'라면 멈춤.",
