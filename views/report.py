@@ -59,8 +59,7 @@ with c2:
         (won(k["final"]), "Final assets", ""),
         (pct(k["ret"]), "My return", tone(k["ret"])),
         (pct(k["bench"]), "Benchmark", tone(k["bench"])),
-        (f"-{k['mdd'] * 100:.1f}%", "Max drawdown", "down" if k["mdd"] > 0 else ""),
-        (won(k["fees"]), "Fees paid", ""),
+        (f"-{k['mdd'] * 100:.1f}%" if k["mdd"] > 0 else "0.0%", "Max drawdown", "down" if k["mdd"] > 0 else ""),        (won(k["fees"]), "Fees paid", ""),
     ]
 
     
