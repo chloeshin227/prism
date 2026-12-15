@@ -572,9 +572,8 @@ html, body, .stApp { background: var(--bg) !important; }
   outline: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: transform .8s var(--ease);
 }
-.prism-row .slab:hover, .prism-row .slab:focus { transform: rotateY(0deg) translateY(-12px) scale(1.04); }
-.slab-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
-.prism-row .slab:focus .slab-in { transform: rotateY(180deg); }
+.prism-row .slab:hover, .prism-row .slab.flip { transform: rotateY(0deg) translateY(-12px) scale(1.04); }.slab-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
+.prism-row .slab.flip .slab-in { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; border-radius: 26px; padding: 16px;
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
@@ -593,11 +592,13 @@ html, body, .stApp { background: var(--bg) !important; }
 .face.back .kicker { font-size: .62rem; margin: 0; }
 .face.back .si-name { font-size: 1.1rem; margin: 2px 0 6px; }
 .face.back p { font-size: .74rem; line-height: 1.55; margin: 0; color: var(--muted); }
+/* 뒷면 설명은 글자 단위가 아니라 어절(띄어쓰기) 단위로 줄바꿈 */
+.face.back p, .face.back .si-game, .face.back .si-name { word-break: keep-all !important; overflow-wrap: normal !important; } 
 .face.back .si-game { font-size: .7rem; line-height: 1.5; padding: 8px 10px; margin-top: 8px; border-radius: 12px; }
 @media (max-width: 720px) {
   .prism-row { flex-wrap: wrap; gap: 14px; perspective: 900px; }
   .prism-row .slab { width: calc(50% - 8px); aspect-ratio: 3 / 4.9; transform: none; }
-  .prism-row .slab:hover, .prism-row .slab:focus { transform: none; }
+  .prism-row .slab:hover, .prism-row .slab.flip { transform: none; }
   .face { padding: 12px; border-radius: 20px; }
   .face.front b { font-size: .95rem; }
   .face.front i { font-size: .62rem; }
