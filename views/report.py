@@ -8,7 +8,7 @@ from core.charts import line_chart
 from core.game import get_game, reset_game, metrics, detect_biases, is_over, sc, finalize
 from core.progress import profile, xp_strip_html
 from core.share import make_link, share_buttons
-from core.ui import render, section_head, spacer, won, pct, tone
+from core.ui import render, section_head, spacer, won, pct, tone, report_motion
 from data.badges import BADGES
 from data.events import EVENTS, FLAG_LABEL
 from data.market import ASSET_MAP
@@ -51,6 +51,7 @@ render(f'<div class="mm" style="margin-bottom:18px"><span class="stamp">Scenario
 
 # ── 1. 등급 + 핵심 지표 ─────────────────────────────────
 k = metrics(g)
+report_motion()
 c1, c2 = st.columns([1, 2.6], gap="large")
 with c1:
     render(f'<div class="score-box mm"><b>{k["grade"]}</b><span>Investor grade</span></div>')
@@ -72,7 +73,7 @@ with c2:
 spacer(4)
 chart = line_chart(
     [(BENCH[: g["turn"] + 1], "var(--muted)", False), (g["values"], "var(--accent)", True)],
-    height=240, uid="rp",
+    height=240, uid="rp", animate=True,
 )
 render(
     f"""
