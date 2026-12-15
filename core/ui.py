@@ -4,6 +4,7 @@
 
 from pathlib import Path
 import streamlit as st
+import json
 import streamlit.components.v1 as components
 
 
@@ -115,3 +116,85 @@ def background_video(mono: bool) -> None:
         "if(++n>20){clearInterval(t);}},300);</script>",
         height=0,
     )
+
+
+
+# ── 리포트 모션: 숫자 카운트업 + S등급 컨페티 ─────────────────────────
+_MOTION_JS = """
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 숫자가 0에서 목표값까지 올라가는 효과 (₩10,304,160 / +3.0% 같은 문자열을 그대로 유지)
+  function count(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    if (reduce) return;
+    var text = el.textContent, m = text.match(/-?\\d[\\d,]*\\.?\\d*/);
+    if (!m) return;
+    var raw = m[0], num = parseFloat(raw.replace(/,/g, ''));
+    if (!num) return;
+    var dec = (raw.split('.')[1] || '').length, comma = raw.indexOf(',') > -1;
+    var pre = text.slice(0, m.index), post = text.slice(m.index + raw.length), t0 = performance.now();
+    function fmt(v) {
+      var s = v.toFixed(dec);
+      if (comma) { var p = s.split('.'); p[0] = p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ','); s = p.join('.'); }
+      return s;
+    }
+    (function step(t) {
+      var k = Math.min((t - t0) / 1000, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? pre + fmt(num * e) + post : text;
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  // 짧은 컨페티 (화면 전체 캔버스, 2.8초 뒤 자동 제거)
+  window.__prismConfetti = function () {
+    if (reduce) return;
+    var c = document.createElement('canvas');
+    c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999';
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    document.body.appendChild(c);
+    var x = c.getContext('2d'), cols = ['#FF5A6E', '#FFC857', '#4FD1C5', '#6C8CFF', '#B28DFF'], P = [], i;
+    for (i = 0; i < 150; i++) {
+      P.push({ x: c.width / 2 + (Math.random() - .5) * 240, y: c.height * .38,
+               vx: (Math.random() - .5) * 15, vy: -Math.random() * 14 - 4, s: 6 + Math.random() * 6,
+               r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, c: cols[i % 5] });
+    }
+    var t0 = performance.now();
+    (function f(t) {
+      var e = t - t0;
+      x.clearRect(0, 0, c.width, c.height);
+      P.forEach(function (p) {
+        p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+        x.globalAlpha = Math.max(0, 1 - e / 2800); x.fillStyle = p.c;
+        x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); x.restore();
+      });
+      if (e < 2800) requestAnimationFrame(f); else c.remove();
+    })(t0);
+  };
+
+  // 화면이 바뀔 때마다 새로 나온 숫자·등급 박스를 찾아 효과를 건다
+  function scan() {
+    document.querySelectorAll('.stat b.num').forEach(count);
+    var g = document.querySelector('.score-box b');
+    if (g && !g.dataset.done) {
+      g.dataset.done = '1';
+      if (g.textContent.trim() === 'S') setTimeout(window.__prismConfetti, 600);
+    }
+  }
+  scan();
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+})();
+"""
+
+
+def report_motion() -> None:
+    """Report 화면용 모션을 부모 페이지에 한 번만 심어요. (iframe이 사라져도 계속 동작하도록)
+    사용자가 '동작 줄이기' 설정을 켰다면 JS 안에서 효과를 건너뜁니다."""
+    boot = (
+        "<script>(function(){var d=window.parent.document;if(d.getElementById('prism-motion')){return;}"
+        "var s=d.createElement('script');s.id='prism-motion';s.textContent=" + json.dumps(_MOTION_JS) + ";"
+        "d.head.appendChild(s);})();</script>"
+    )
+    components.html(boot, height=0)
