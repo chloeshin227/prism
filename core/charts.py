@@ -1,6 +1,6 @@
 """
 라이브러리 없이 직접 그리는 SVG 차트.
-색을 CSS 변수(var(--accent) 등)로 칠하기 때문에 monochrome 모드에 맞춰 자동으로 바뀝니다.
+색을 CSS 변수(var(--accent) 등)로 칠하기 때문에 모드에 맞춰 자동으로 바뀝니다.
 """
 
 def line_chart(series, height=200, uid="c", grid=True, animate=False):
