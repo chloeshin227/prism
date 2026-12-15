@@ -260,7 +260,8 @@ html, body, .stApp { background: var(--bg) !important; }
 .hero-title { font-size: clamp(3.1rem, 10vw, 8.4rem); font-weight: 800; letter-spacing: -.06em; line-height: .94; color: var(--text); text-shadow: var(--title-glow); }
 .hero-title .grad { text-shadow: none; }
 .hero-sub { margin-top: 30px; max-width: 100%; text-align: center; color: var(--muted); font-size: 1.1rem; line-height: 1.8; font-weight: 500; }
-.hero-sub span { display: block; }.ticker-tape { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.hero-sub span { display: block; }
+.ticker-tape { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .ticker-tape span { font-size: .78rem; font-weight: 800; letter-spacing: .06em; padding: 7px 12px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
 .scroll-hint { margin-top: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: .7rem; letter-spacing: .3em; font-weight: 800; color: var(--muted); text-transform: uppercase; }
 .scroll-hint span { width: 1px; height: 46px; background: linear-gradient(var(--text), transparent); animation: hint 2.2s var(--ease) infinite; transform-origin: top; }
@@ -426,7 +427,8 @@ html, body, .stApp { background: var(--bg) !important; }
 .score-box b { font-size: 4.2rem; font-weight: 800; letter-spacing: -.06em; line-height: 1; color: var(--text); }
 .score-box span { font-size: .72rem; font-weight: 800; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin-top: 8px; }
 .stat { display: flex; flex-direction: column; gap: 6px; }
-.stat b { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }.stat span { font-size: .7rem; font-weight: 800; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.stat b { font-size: clamp(1.5rem, 2.3vw, 2.2rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }
+.stat span { font-size: .7rem; font-weight: 800; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
 .bias .bias-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .bias .bias-name { font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; margin: 12px 0 2px; }
 .bias .bias-en { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
@@ -572,7 +574,8 @@ html, body, .stApp { background: var(--bg) !important; }
   outline: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   transition: transform .8s var(--ease);
 }
-.prism-row .slab:hover, .prism-row .slab.flip { transform: rotateY(0deg) translateY(-12px) scale(1.04); }.slab-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
+.prism-row .slab:hover, .prism-row .slab.flip { transform: rotateY(0deg) translateY(-12px) scale(1.04); }
+.slab-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
 .prism-row .slab.flip .slab-in { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0; border-radius: 26px; padding: 16px;
@@ -586,17 +589,17 @@ html, body, .stApp { background: var(--bg) !important; }
 .face.front { justify-content: flex-end; }
 .prism-row .slab:hover .face.front { border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight); }
 .face.back {
-  transform: rotateY(180deg); justify-content: flex-start; text-align: center; gap: 4px; padding: 14px;  border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
+  transform: rotateY(180deg); justify-content: center; text-align: center; gap: 4px; padding: 14px;
+  border-color: var(--accent); box-shadow: var(--shadow), var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
 }
 .face.back .kicker { font-size: .62rem; margin: 0; }
 .face.back .si-name { font-size: 1.1rem; margin: 2px 0 6px; }
 .face.back p { font-size: .74rem; line-height: 1.55; margin: 0; color: var(--muted); }
 /* 뒷면 설명은 글자 단위가 아니라 어절(띄어쓰기) 단위로 줄바꿈 */
-.face.back p, .face.back .si-game, .face.back .si-name { word-break: keep-all !important; overflow-wrap: normal !important; } 
+.face.back p, .face.back .si-game, .face.back .si-name { word-break: keep-all !important; overflow-wrap: normal !important; }
 .face.back .si-game { font-size: .7rem; line-height: 1.5; padding: 8px 10px; margin-top: 8px; border-radius: 12px; }
-/* 네 카드의 제목·설명·하단 박스 위치와 크기를 똑같이 맞춤 (박스는 항상 맨 아래, 높이 고정) */
-.face.back { padding-top: 22px; }
-.face.back p { flex: 1; }
+/* 설명 높이와 박스 높이를 고정해, 네 카드 모두 내용 전체가 세로 중앙에 같은 위치로 놓이게 함 */
+.face.back p { flex: none; height: 5.8rem; }
 .face.back .si-game { flex: none; height: 5.2rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin-top: 10px; }
 @media (max-width: 720px) {
   .prism-row { flex-wrap: wrap; gap: 14px; perspective: 900px; }
@@ -606,9 +609,12 @@ html, body, .stApp { background: var(--bg) !important; }
   .face.front b { font-size: .95rem; }
   .face.front i { font-size: .62rem; }
   .face.back { padding: 10px; }
-  .face.back p { font-size: .68rem; }
-  .face.back { padding-top: 14px; }
-  .face.back .si-game { font-size: .64rem; padding: 6px 8px; height: 6.4rem; }
+  .face.back p { font-size: .68rem; height: 6.4rem; }
+  .face.back .si-game { font-size: .64rem; padding: 6px 8px; height: 5.6rem; margin-top: 6px; }
+}
+@media (max-width: 400px) {
+  .face.back p { font-size: .62rem; height: 6rem; }
+  .face.back .si-game { font-size: .58rem; height: 5.2rem; }
 }
 
 
