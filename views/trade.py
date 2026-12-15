@@ -311,7 +311,11 @@ if ev is not None and not pending:
     eff = effect_text(ev["options"][choice_i])
     if eff:
         render(f'<div class="mm" style="margin-bottom:14px;padding-left:28px"><span class="stamp hot">이벤트 적용</span>&nbsp;&nbsp;<b>{escape(eff)}</b></div>')
-
+        
+# 비중 현황판: 슬라이더보다 위에 두고(스크롤해도 따라오게 sticky), 슬라이더 값이 정해진 뒤 아래에서 채운다
+with st.container(key="allocpanel"):
+    panel = st.empty()
+    
 targets = {}
 with st.container(key="alloc"):
     cols = st.columns(2, gap="large")
@@ -330,21 +334,27 @@ used = sum(targets.values())
 limit = 100 - cash_min
 cash_pct = 100 - used
 over = used > limit
-bar = "".join(
-    f'<i style="width:{targets[a["id"]] / max(used, 100) * 100:.2f}%;background:{a["color"]}"></i>' for a in ASSETS
-)
+scale = max(used, 100)                      # 100%를 넘으면 막대 전체를 줄여서 한 줄에 맞춘다
+segs = []
+legend = []
+for a in ASSETS:
+    w = targets[a["id"]]
+    if w > 0:
+        text = a["ticker"] if w >= 10 else ""      # 좁은 구간은 글자를 생략
+        segs.append(f'<i style="width:{w / scale * 100:.2f}%;background:{a["color"]}">{text}</i>')
+        legend.append(f'<span><s style="background:{a["color"]}"></s>{a["ticker"]} <b class="num">{w}%</b></span>')
+if cash_pct > 0:
+    segs.append(f'<i class="cash" style="width:{cash_pct / scale * 100:.2f}%">{"현금" if cash_pct >= 12 else ""}</i>')
+    legend.append(f'<span><s class="cash"></s>현금 <b class="num">{cash_pct}%</b></span>')
 if over:
     status = f"투자 한도 {limit}%를 넘었어요 ({used}%)"
 else:
     status = f"투자 {used}%  ·  현금 {cash_pct}%"
-render(
-    f"""
-    <div class="mm" style="margin-top:18px">
-      <div class="alloc-total{' over' if over else ''}"><span>Allocation</span><span class="num {'up' if over else ''}">{status}</span></div>
-      <div class="alloc-bar">{bar}</div>
-    </div>
-    """
+panel.markdown(
+    f"""<div class="mm alloc-panel{' over' if over else ''}"><div class="alloc-total{' over' if over else ''}"><span>Allocation</span><span class="num {'up' if over else ''}">{status}</span></div><div class="alloc-bar">{"".join(segs)}</div><div class="alloc-legend">{"".join(legend)}</div></div>""",
+    unsafe_allow_html=True,
 )
+
 spacer(3)
 if pending:
     btn_label = "먼저 위의 돌발 상황에 답해 주세요"
